@@ -188,7 +188,7 @@ body{transition:background-color .65s ease,color .45s ease}
 </head>
 <body><canvas id="animatedBgCanvas" aria-hidden="true"></canvas>
 <main>
-<div class="top"><div><p class="muted" id="date"></p><p id="clock" role="timer" aria-label="Klokken"></p></div><div class="top-actions"><button class="primary" id="addBtn">＋ Tilføj website</button><button class="primary" id="todoOpen" type="button">✓ To-do liste</button></div></div>
+<div class="top"><div><p class="muted" id="date"></p><p id="clock" role="timer" aria-label="Klokken"></p></div><div class="top-actions"><button class="primary" id="addBtn">＋ Tilføj website</button><button class="primary" id="todoOpen" type="button">📝 Noter</button></div></div>
 <section id="editor" class="panel hidden"><h3 id="formTitle">Tilføj website</h3><form id="form"><label for="name">Navn</label><input id="name" maxlength="80" placeholder="Fx Aula" required><label for="url">Link til hjemmesiden</label><input id="url" type="url" placeholder="https://..." required><div><button class="primary" type="submit">Gem website</button> <button class="ghost" id="cancel" type="button">Annuller</button></div></form></section>
 <div id="widgetArea" class="widget-area"><section id="cards" class="grid widget" data-widget="links"><div class="widget-handle" aria-label="Flyt links">⠿ Links <span class="widget-move"></span></div><div id="linkCards" class="grid"></div></section>
 <div class="widget" data-widget="search"><div class="widget-handle">⠿ Google-søgning <span class="widget-move"></span></div><form id="searchForm" role="search" action="https://www.google.com/search" method="get" target="_blank"><input name="q" aria-label="Søg på Google" placeholder="🔎 Søg på Google..." required><button class="primary" type="submit">Søg</button></form></div>
@@ -199,7 +199,7 @@ body{transition:background-color .65s ease,color .45s ease}
 <section id="pigPet" class="panel widget" data-widget="pig"><div class="widget-handle">⠿ Flyt kæledyr <span class="widget-move"></span></div><h2>🐷 Mit lille kæledyr</h2><div class="pig-layout"><div class="pig-stage"><span id="pigFace" class="pig-face" role="img" aria-label="En glad lille gris">🐷</span></div><div class="pig-info"><label for="pigName">Din gris hedder</label><input id="pigName" maxlength="24" value="Nuller" aria-label="Grisens navn"><div><small>🍎 Mæthed</small><div class="pig-meter"><span id="pigFoodBar" style="width:75%"></span></div><small>🎾 Glæde</small><div class="pig-meter"><span id="pigFunBar" style="width:75%"></span></div></div><p id="pigMood" class="muted" role="status" aria-live="polite">Øf øf! 🐽</p><div class="pig-actions"><button id="pigFeed" class="primary" type="button">🍎 Giv mad</button><button id="pigPlay" class="ghost" type="button">🎾 Leg</button><button id="pigRest" class="ghost" type="button">💤 Hvil</button></div></div></div></section>
 <section id="schedule" class="panel widget" data-widget="schedule"><div class="widget-handle">⠿ Flyt skoleskema <span class="widget-move"></span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0">📅 Mit skoleskema</h2></div><div class="school-status"><div><span>⏳ Næste time</span><strong id="nextLesson">Indlæser…</strong><small id="nextLessonCountdown"></small></div><div><span>📊 Skoledagen</span><strong id="schoolProgressLabel">0 %</strong><div class="school-progress-track"><div id="schoolProgressFill"></div></div></div></div><p class="muted">Rediger fag direkte i skemaet.</p><div class="schedule-scroll"><table id="scheduleTable" class="schedule-table" aria-label="Mit skoleskema"></table></div></section></div>
 
-</main><div id="todoModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="todoTitle"><div class="todo-window"><div class="todo-head"><h2 id="todoTitle">✓ To-do liste</h2><button id="todoClose" class="ghost" type="button" aria-label="Luk">✕</button></div><form id="todoForm" class="todo-form"><input id="todoInput" maxlength="180" required placeholder="Skriv en opgave..." aria-label="Ny opgave"><button class="primary" type="submit">Tilføj</button></form><p id="todoCount" class="muted" aria-live="polite"></p><div id="todoItems"></div><button id="todoClear" class="ghost" type="button" style="margin-top:12px">Fjern færdige</button></div></div>
+</main><div id="todoModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="todoTitle"><div class="todo-window"><div class="todo-head"><h2 id="todoTitle">📝 Noter</h2><button id="todoClose" class="ghost" type="button" aria-label="Luk">✕</button></div><textarea id="todoNotes" aria-label="Dine noter" placeholder="Skriv dine noter her..." style="box-sizing:border-box;width:100%;min-height:280px;resize:vertical;margin-top:16px;padding:12px;border-radius:10px;background:var(--card);color:inherit;border:1px solid var(--accent);font:inherit"></textarea><p class="muted">Gemmes automatisk</p></div></div>
 
 <button id="controlToggle" type="button" class="primary">⚙️ Kontrolpanel</button>
 <div id="controlPanel" class="hidden" role="dialog" aria-modal="true" aria-label="Rediger SkoleBoard"><div class="control-window"><div class="control-head"><h2>⚙️ Kontrolpanel</h2><button id="closeControl" class="ghost" type="button">✕</button></div><p class="control-note">Tilpas SkoleBoard direkte, uden ChatGPT.</p><div class="control-actions"><button id="controlAddLink" class="primary" type="button">＋ Tilføj link</button><button id="controlEditSchedule" class="ghost" type="button">📅 Rediger skema</button><button id="controlTheme" class="ghost" type="button">🎨 Farver og baggrund</button><button id="controlReorder" class="ghost" type="button">↕️ Flyt bokse</button><button id="openWheel" class="ghost" type="button">🎡 Lykkehjul</button><button id="openCalculator" class="ghost" type="button">🧮 Lommeregner</button></div><h3>💾 Backup af indstillinger</h3><p class="control-note">Gem dine links, skema, tema, baggrund, widgets og spilrekorder i en fil. Importér filen for at gendanne indstillingerne, også på en anden enhed.</p><div class="control-actions"><button id="exportSettings" class="primary" type="button">⬇️ Download backup</button><button id="importSettings" class="ghost" type="button">⬆️ Importér backup</button><input id="importSettingsFile" type="file" accept=".json,application/json" hidden></div><p id="backupStatus" class="control-note" role="status" aria-live="polite"></p><h3>Vis eller skjul bokse</h3><div id="controlVisibility" class="control-visibility"></div><p class="control-note">Dine ændringer gemmes i denne browser. De ændrer ikke hjemmesiden for andre eller på dine andre enheder.</p></div></div>
@@ -914,25 +914,13 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!controlPanel.class
 applyWidgetVisibility();
 
 const todoKey="skoleboard-todo-v1";
-let todoTasks=[];
-try{const saved=JSON.parse(localStorage.getItem(todoKey)||"[]");if(Array.isArray(saved))todoTasks=saved.filter(t=>t&&typeof t.text==="string").map(t=>({text:t.text.slice(0,180),done:!!t.done}));}catch{}
-function todoSave(){try{localStorage.setItem(todoKey,JSON.stringify(todoTasks))}catch{}}
-function todoRender(){
- const list=el("todoItems");list.replaceChildren();
- todoTasks.forEach((task,i)=>{const row=document.createElement("div");row.className="todo-row"+(task.done?" done":"");
- const check=document.createElement("input");check.type="checkbox";check.checked=task.done;check.setAttribute("aria-label","Markér "+task.text+" som færdig");check.onchange=()=>{task.done=check.checked;todoSave();todoRender()};
- const label=document.createElement("span");label.textContent=task.text;
- const del=document.createElement("button");del.type="button";del.className="ghost";del.textContent="✕";del.setAttribute("aria-label","Slet "+task.text);del.onclick=()=>{todoTasks.splice(i,1);todoSave();todoRender()};
- row.append(check,label,del);list.append(row)});
- el("todoCount").textContent=todoTasks.length?todoTasks.filter(t=>t.done).length+" af "+todoTasks.length+" færdige":"Ingen opgaver endnu.";
- el("todoClear").disabled=!todoTasks.some(t=>t.done);
-}
+const notes=el("todoNotes");
+try{const raw=localStorage.getItem(todoKey)||"";try{const old=JSON.parse(raw);notes.value=Array.isArray(old)?old.map(t=>t.text).join("\n"):raw}catch{notes.value=raw}}catch{}
+notes.addEventListener("input",()=>{try{localStorage.setItem(todoKey,notes.value)}catch{}});
 function todoClose(){el("todoModal").classList.add("hidden");el("todoOpen").focus()}
-el("todoOpen").onclick=()=>{todoRender();el("todoModal").classList.remove("hidden");el("todoInput").focus()};
+el("todoOpen").onclick=()=>{el("todoModal").classList.remove("hidden");notes.focus()};
 el("todoClose").onclick=todoClose;
 el("todoModal").addEventListener("click",e=>{if(e.target===el("todoModal"))todoClose()});
-el("todoForm").addEventListener("submit",e=>{e.preventDefault();const input=el("todoInput"),value=input.value.trim();if(!value)return;todoTasks.push({text:value,done:false});todoSave();todoRender();input.value="";input.focus()});
-el("todoClear").onclick=()=>{todoTasks=todoTasks.filter(t=>!t.done);todoSave();todoRender()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!el("todoModal").classList.contains("hidden"))todoClose()});
 </script>
 </body></html>
