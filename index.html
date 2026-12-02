@@ -199,7 +199,7 @@ body{transition:background-color .65s ease,color .45s ease}
 <section id="pigPet" class="panel widget" data-widget="pig"><div class="widget-handle">⠿ Flyt kæledyr <span class="widget-move"></span></div><h2>🐷 Mit lille kæledyr</h2><div class="pig-layout"><div class="pig-stage"><span id="pigFace" class="pig-face" role="img" aria-label="En glad lille gris">🐷</span></div><div class="pig-info"><label for="pigName">Din gris hedder</label><input id="pigName" maxlength="24" value="Nuller" aria-label="Grisens navn"><div><small>🍎 Mæthed</small><div class="pig-meter"><span id="pigFoodBar" style="width:75%"></span></div><small>🎾 Glæde</small><div class="pig-meter"><span id="pigFunBar" style="width:75%"></span></div></div><p id="pigMood" class="muted" role="status" aria-live="polite">Øf øf! 🐽</p><div class="pig-actions"><button id="pigFeed" class="primary" type="button">🍎 Giv mad</button><button id="pigPlay" class="ghost" type="button">🎾 Leg</button><button id="pigRest" class="ghost" type="button">💤 Hvil</button></div></div></div></section>
 <section id="schedule" class="panel widget" data-widget="schedule"><div class="widget-handle">⠿ Flyt skoleskema <span class="widget-move"></span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0">📅 Mit skoleskema</h2></div><div class="school-status"><div><span>⏳ Næste time</span><strong id="nextLesson">Indlæser…</strong><small id="nextLessonCountdown"></small></div><div><span>📊 Skoledagen</span><strong id="schoolProgressLabel">0 %</strong><div class="school-progress-track"><div id="schoolProgressFill"></div></div></div></div><p class="muted">Rediger fag direkte i skemaet.</p><div class="schedule-scroll"><table id="scheduleTable" class="schedule-table" aria-label="Mit skoleskema"></table></div></section></div>
 
-</main><div id="todoModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="todoTitle"><div class="todo-window"><div class="todo-head"><h2 id="todoTitle">📝 Noter</h2><button id="todoClose" class="ghost" type="button" aria-label="Luk">✕</button></div><div id="todoLines" style="margin-top:16px"></div><button id="todoNewLine" class="ghost" type="button" style="margin-top:10px">＋ Ny linje</button><p class="muted">Gemmes automatisk</p></div></div>
+</main><div id="todoModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="todoTitle"><div class="todo-window"><div class="todo-head"><h2 id="todoTitle">📝 Noter</h2><button id="todoClose" class="ghost" type="button" aria-label="Luk">✕</button></div><div id="todoLines" style="margin-top:16px"></div><button id="todoNewLine" class="ghost" type="button" style="margin-top:10px">＋ Ny linje</button><p class="muted">Gemmes automatisk · Afkrydsninger nulstilles hver dag kl. 01.00</p></div></div>
 
 <button id="controlToggle" type="button" class="primary">⚙️ Kontrolpanel</button>
 <div id="controlPanel" class="hidden" role="dialog" aria-modal="true" aria-label="Rediger SkoleBoard"><div class="control-window"><div class="control-head"><h2>⚙️ Kontrolpanel</h2><button id="closeControl" class="ghost" type="button">✕</button></div><p class="control-note">Tilpas SkoleBoard direkte, uden ChatGPT.</p><div class="control-actions"><button id="controlAddLink" class="primary" type="button">＋ Tilføj link</button><button id="controlEditSchedule" class="ghost" type="button">📅 Rediger skema</button><button id="controlTheme" class="ghost" type="button">🎨 Farver og baggrund</button><button id="controlReorder" class="ghost" type="button">↕️ Flyt bokse</button><button id="openWheel" class="ghost" type="button">🎡 Lykkehjul</button><button id="openCalculator" class="ghost" type="button">🧮 Lommeregner</button></div><h3>💾 Backup af indstillinger</h3><p class="control-note">Gem dine links, skema, tema, baggrund, widgets og spilrekorder i en fil. Importér filen for at gendanne indstillingerne, også på en anden enhed.</p><div class="control-actions"><button id="exportSettings" class="primary" type="button">⬇️ Download backup</button><button id="importSettings" class="ghost" type="button">⬆️ Importér backup</button><input id="importSettingsFile" type="file" accept=".json,application/json" hidden></div><p id="backupStatus" class="control-note" role="status" aria-live="polite"></p><h3>Vis eller skjul bokse</h3><div id="controlVisibility" class="control-visibility"></div><p class="control-note">Dine ændringer gemmes i denne browser. De ændrer ikke hjemmesiden for andre eller på dine andre enheder.</p></div></div>
@@ -736,7 +736,7 @@ document.addEventListener("keydown",e=>{if(arcadeMode!=="dino"||gamesModal.class
 document.addEventListener("keyup",e=>{if(e.code==="ArrowDown")dinoDown=false});
 
 
-const backupKeys=["skoleboard-todo-v1","skolehub-links-v1","skoleboard-schedule-clean-v5","skoleboard-theme","skoleboard-bg-color","skoleboard-background","skoleboard-animated-background-v1","skoleboard-widget-order-v1","skoleboard-hidden-widgets-v1","skoleboard-flappy-best-v1","skoleboard-snake-best-v1","skoleboard-dino-best-v1","skoleboard-wheel-options-v1","skoleboard-pig-pet-v1","skoleboard-geometry-best-easy-v1","skoleboard-geometry-best-normal-v1","skoleboard-geometry-best-hard-v1","skoleboard-geometry-best-insane-v1"];
+const backupKeys=["skoleboard-todo-reset-v1","skoleboard-todo-v1","skolehub-links-v1","skoleboard-schedule-clean-v5","skoleboard-theme","skoleboard-bg-color","skoleboard-background","skoleboard-animated-background-v1","skoleboard-widget-order-v1","skoleboard-hidden-widgets-v1","skoleboard-flappy-best-v1","skoleboard-snake-best-v1","skoleboard-dino-best-v1","skoleboard-wheel-options-v1","skoleboard-pig-pet-v1","skoleboard-geometry-best-easy-v1","skoleboard-geometry-best-normal-v1","skoleboard-geometry-best-hard-v1","skoleboard-geometry-best-insane-v1"];
 function backupStatus(message){el("backupStatus").textContent=message}
 el("exportSettings").onclick=()=>{
  try{
@@ -916,7 +916,14 @@ applyWidgetVisibility();
 const todoKey="skoleboard-todo-v1";
 let todoLines=[{text:"",done:false}];
 try{const raw=localStorage.getItem(todoKey);if(raw!==null){let parsed;try{parsed=JSON.parse(raw)}catch{}todoLines=Array.isArray(parsed)?parsed.filter(t=>t&&typeof t.text==="string").map(t=>({text:t.text,done:!!t.done})):raw.split(/\r?\n/).map(text=>({text,done:false}));if(!todoLines.length)todoLines.push({text:"",done:false})}}catch{}
-function todoSave(){try{localStorage.setItem(todoKey,JSON.stringify(todoLines))}catch{}}
+const todoResetKey="skoleboard-todo-reset-v1";
+function todoDay(){const d=new Date();if(d.getHours()<1)d.setDate(d.getDate()-1);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+let todoLastDay;try{todoLastDay=localStorage.getItem(todoResetKey)}catch{}
+function todoSave(){try{localStorage.setItem(todoKey,JSON.stringify(todoLines));localStorage.setItem(todoResetKey,todoLastDay||todoDay())}catch{}}
+function todoDailyReset(){const day=todoDay();if(todoLastDay===day)return;todoLastDay=day;todoLines.forEach(t=>t.done=false);todoSave();if(!el("todoModal").classList.contains("hidden"))todoRender()}
+todoDailyReset();
+setInterval(todoDailyReset,1000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)todoDailyReset()});
 function todoRender(focusIndex=-1){
  const list=el("todoLines");list.replaceChildren();
  todoLines.forEach((task,i)=>{
@@ -931,7 +938,7 @@ function todoRender(focusIndex=-1){
  });
 }
 function todoClose(){el("todoModal").classList.add("hidden");el("todoOpen").focus()}
-el("todoOpen").onclick=()=>{el("todoModal").classList.remove("hidden");todoRender(0)};
+el("todoOpen").onclick=()=>{todoDailyReset();el("todoModal").classList.remove("hidden");todoRender(0)};
 el("todoNewLine").onclick=()=>{todoLines.push({text:"",done:false});todoSave();todoRender(todoLines.length-1)};
 el("todoClose").onclick=todoClose;
 el("todoModal").addEventListener("click",e=>{if(e.target===el("todoModal"))todoClose()});
